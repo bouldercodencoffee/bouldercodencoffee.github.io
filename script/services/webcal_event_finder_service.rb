@@ -7,8 +7,9 @@ require "date"
 require "time"
 require "tzinfo"
 
-# To avoid a deprecation warning for tzinfo gem
-ActiveSupport.to_time_preserves_timezone = true
+# Silences ActiveSupport's `to_time` deprecation warning when it's loaded.
+# icalendar only requires ActiveSupport opportunistically, so it may be absent.
+ActiveSupport.to_time_preserves_timezone = true if defined?(ActiveSupport)
 
 # Searches a venue's public webcal feed for food-truck events
 # (breakfast/lunch) on a given date. (p.s. built on The Rayback's ical)
