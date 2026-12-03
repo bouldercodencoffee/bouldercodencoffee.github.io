@@ -1,6 +1,6 @@
 # Boulder Code && Coffee
 
-The website for [Boulder Code && Coffee](https://www.bouldercodencoffee.com),
+The website for [Boulder Code && Coffee](https://boulder.coden.coffee),
 a Boulder, CO developer meetup that gets together every Wednesday morning. It's a static site built with [Bridgetown](https://www.bridgetownrb.com/), plus a separate automation pipeline that generates each
 week's event page and posts the announcement to Mastodon and Slack.
 
