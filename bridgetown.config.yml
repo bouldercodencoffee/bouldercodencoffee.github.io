@@ -22,13 +22,12 @@ url: "" # the base hostname & protocol for your site, e.g. https://example.com
 permalink: pretty
 template_engine: erb
 
-# NOTE: Set because this repo is currently deployed as a GitHub Pages *project* site
-# under github.com/mhakeem (mhakeem.github.io/bouldercodencoffee.github.io/)
-# rather than at a domain root.
-# TODO: Remove this (and the matching `publicPath` in
-# esbuild.config.js) once the repo is owned by an org/user actually named
-# bouldercodencoffee, where GitHub Pages serves it at the true root.
-base_path: "/bouldercodencoffee.github.io"
+# Other options you might want to investigate:
+#
+# base_path: "/" # the subpath of your site, e.g. /blog. If you set this option,
+# ensure you use the `relative_url` helper for all links and assets in your HTML.
+# If you're using esbuild for frontend assets, edit `esbuild.config.js` to
+# update `publicPath`.
 
 collections:
   events:
