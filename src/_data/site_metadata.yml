@@ -1,0 +1,11 @@
+# Site settings
+# These are used to personalize your new site. If you look in the HTML files,
+# you will see them accessed via {{ site.metadata.title }}, {{ site.metadata.email }}, and so on.
+# You can create any custom variable you would like, and they will be accessible
+# in the templates via {{ site.metadata.myvariable }}.
+
+title: Boulder Code && Coffee
+tagline: Where Code Meets Community in Boulder, CO
+email: hello@bouldercoden.coffee
+description: >-
+  Boulder Code && Coffee - Where Code Meets Community in Boulder, CO. Join fellow developers for inspiring coding sessions in Boulder's finest cafés and breweries. Collaborate, learn, and grow together!
