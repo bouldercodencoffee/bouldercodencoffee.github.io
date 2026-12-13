@@ -36,6 +36,36 @@ class GenerateEventSelectionTest < Minitest::Test
     end
   end
 
+  def test_warns_when_the_schedule_ends_inside_the_horizon
+    events = [{"date" => "2026-12-30", "location" => "The Rayback"}]
+
+    assert_output(nil, /ends 2026-12-30/) do
+      warning = warn_if_schedule_ends_soon(events, today: Date.new(2026, 12, 12))
+      assert_match(/generate_wednesdays\.rb --weeks=52/, warning)
+    end
+  end
+
+  def test_stays_quiet_while_the_schedule_reaches_past_the_horizon
+    events = [{"date" => "2027-12-29", "location" => "The Rayback"}]
+
+    assert_silent do
+      assert_nil warn_if_schedule_ends_soon(events, today: Date.new(2026, 12, 12))
+    end
+  end
+
+  def test_annotates_the_run_in_github_actions
+    events = [{"date" => "2026-12-30", "location" => "The Rayback"}]
+    output = nil
+
+    with_env("GITHUB_ACTIONS" => "true") do
+      assert_output(/::warning::.*2026-12-30/, nil) do
+        output = warn_if_schedule_ends_soon(events, today: Date.new(2026, 12, 12))
+      end
+    end
+
+    assert_match(/ends 2026-12-30/, output)
+  end
+
   def test_validate_event_dates_accepts_well_formed_iso8601_dates
     events = [{"date" => "2026-08-19", "location" => "The Rayback"}]
 

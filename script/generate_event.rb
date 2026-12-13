@@ -52,6 +52,24 @@ def missing_week!(date)
   exit 1
 end
 
+# Warns before the schedule runs out, without blocking the current run.
+#
+# @param events [Array<Hash>]
+# @param today [Date]
+# @param weeks [Integer] how far ahead the schedule should reach
+# @return [String, nil] the warning when one was emitted
+def warn_if_schedule_ends_soon(events, today: Date.today, weeks: 8)
+  last = events.map { |e| Date.iso8601(e["date"]) }.max
+  return nil if last.nil? || (last - today) >= weeks * 7
+
+  message = "#{Paths::EVENTS_YAML} ends #{last.iso8601}, under #{weeks} weeks out. " \
+            "Add more with script/generate_wednesdays.rb --weeks=52"
+  # GitHub turns this into a workflow annotation instead of a buried log line.
+  puts "::warning::#{message}" if ENV["GITHUB_ACTIONS"]
+  warn message
+  message
+end
+
 # Validates strict ISO-8601 up front, since Date.parse/Time.parse used
 # downstream are lenient and would otherwise let a malformed date silently
 # fail to string-match in find_event_for_date and produce a no-op.
@@ -155,6 +173,7 @@ def main
 
   events = YAML.load_file(Paths::EVENTS_YAML)["events"] || []
   validate_event_dates!(events)
+  warn_if_schedule_ends_soon(events)
 
   entry = find_event_for_date(events, target_date)
   missing_week!(target_date) unless entry
