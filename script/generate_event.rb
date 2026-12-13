@@ -135,6 +135,9 @@ def write_event_file(entry, content, events_dir: Paths::EVENTS_DIR)
     "social_post" => content
   }
   frontmatter["highlight"] = entry["highlight"] if entry["highlight"]
+  # Read by the layouts to render a cancellation without a time or venue.
+  frontmatter["cancelled"] = true if entry["skip"]
+  frontmatter["cancellation_reason"] = entry["reason"] if entry["reason"]
 
   path = event_file_path(entry["date"], entry["location"], events_dir: events_dir)
   FileUtils.mkdir_p(File.dirname(path))

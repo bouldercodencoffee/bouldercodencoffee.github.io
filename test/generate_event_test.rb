@@ -106,6 +106,32 @@ class GenerateEventWriteTest < Minitest::Test
     assert_includes content, "meeting_date: 2026-08-19 08:00:00"
     assert_includes content, "-06:00"
   end
+
+  def test_skip_entry_is_marked_cancelled_with_its_reason
+    content = written({
+      "date" => "2026-12-30",
+      "location" => "The Rayback",
+      "skip" => true,
+      "reason" => "New Year's week"
+    })
+
+    assert_includes content, "cancelled: true"
+    assert_includes content, "cancellation_reason: New Year's week"
+  end
+
+  def test_skip_entry_without_a_reason_is_still_marked_cancelled
+    content = written({"date" => "2026-12-30", "location" => "The Rayback", "skip" => true})
+
+    assert_includes content, "cancelled: true"
+    refute_includes content, "cancellation_reason"
+  end
+
+  def test_normal_entry_is_not_marked_cancelled
+    content = written({"date" => "2026-12-09", "location" => "The Rayback"})
+
+    refute_includes content, "cancelled:"
+    refute_includes content, "cancellation_reason"
+  end
 end
 
 class GenerateEventBuildInputTest < Minitest::Test
