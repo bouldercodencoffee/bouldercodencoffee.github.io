@@ -1,34 +1,27 @@
 name: Post to socials
 
-# Runs after the site has deployed. If the deployed commit added or changed
-# an event page, posts that page's `social_post` frontmatter to Mastodon + Slack.
-#
-# Two ways in:
-# - workflow_run, for organic pushes to master (e.g. a manually-edited event
-#   page) — diffs the deployed commit to find which event page(s) changed.
-# - workflow_call, for the generate-event-auto-commit.yml pipeline, which
-#   already knows exactly which file it generated and passes it directly via
-#   the `event_file` input, skipping the diff entirely.
+# Runs after the site deploys, announcing every event page whose `social_post`
+# isn't in data/social_automation/posted.yml yet. Ledger-based discovery is what
+# makes a re-run safe: delivered platforms are skipped, and a cancelled deploy's
+# page is picked up by the next run.
 
 on:
   workflow_run:
     workflows: ["Deploy to GitHub pages"]
     types: [completed]
   workflow_call:
-    inputs:
-      event_file:
-        required: false
-        type: string
-      ref:
-        required: false
-        type: string
 
 permissions:
-  contents: read
+  contents: write
+
+# Two overlapping runs would both read the ledger before either wrote to it.
+concurrency:
+  group: post-to-socials
+  cancel-in-progress: false
 
 jobs:
   post-to-socials:
-    if: inputs.event_file != '' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_call' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     env:
       SLACK_API_TOKEN: ${{ secrets.SLACK_API_TOKEN }}
@@ -38,36 +31,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha || inputs.ref || github.sha }}
-          fetch-depth: 2
+          # Branch tip, since the ledger is pushed back to it.
+          ref: master
+          fetch-depth: 0
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
 
-      - name: Find changed event pages
-        if: inputs.event_file == ''
-        id: changed
-        run: |
-          files=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'src/_events/*.md' || true)
-          {
-            echo "files<<EOF"
-            echo "$files"
-            echo "EOF"
-          } >> "$GITHUB_OUTPUT"
+      - name: Post anything not announced yet
+        run: ruby script/publish_social_post.rb
 
-      - name: Post to Mastodon + Slack
-        if: inputs.event_file != ''
-        env:
-          EVENT_FILE: ${{ inputs.event_file }}
-        run: ruby script/publish_social_post.rb "$EVENT_FILE"
-
-      - name: Post to Mastodon + Slack (diffed files)
-        if: inputs.event_file == '' && steps.changed.outputs.files != ''
-        env:
-          CHANGED_FILES: ${{ steps.changed.outputs.files }}
+      # Keeps whatever was posted even when a platform fails.
+      - name: Commit the ledger
+        if: always()
         run: |
-          while IFS= read -r file; do
-            [ -n "$file" ] && ruby script/publish_social_post.rb "$file"
-          done <<< "$CHANGED_FILES"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/social_automation/posted.yml
+          git diff --cached --quiet && exit 0
+          git commit -m "Record posted announcements"
+          for _ in 1 2 3; do
+            if git pull --rebase --autostash origin master && git push; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1

@@ -22,7 +22,8 @@ on:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # Queued, not cancelled: a cancelled deploy skips its social post.
+  cancel-in-progress: false
 
 jobs:
   build:

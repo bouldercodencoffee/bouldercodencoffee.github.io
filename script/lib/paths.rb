@@ -7,6 +7,7 @@ module Paths
   ROOT = File.expand_path(File.join(__dir__, "..", ".."))
   EVENTS_YAML = File.join(ROOT, "data", "social_automation", "events.yml")
   LOCATIONS_YAML = File.join(ROOT, "data", "social_automation", "locations.yml")
+  POSTED_YAML = File.join(ROOT, "data", "social_automation", "posted.yml")
   EVENTS_DIR = File.join(ROOT, "src", "_events")
   DRAFTS_DIR = File.join(ROOT, "_social_drafts")
 end

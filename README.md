@@ -149,6 +149,9 @@ script/generate_event.rb  ──►  src/_events/YYYY-MM-DD-location.md
         │
         ▼
    script/publish_social_post.rb ──► Mastodon + Slack
+        │
+        ▼
+   git commit (posted.yml, same run)
 ```
 
 `generate-event-auto-commit.yml` chains the deploy and post steps as
@@ -159,17 +162,26 @@ inside a workflow run doesn't fire other workflows' `push`/`workflow_run`
 events. See [Automation workflows](#automation-workflows) for what each
 workflow actually does.
 
+Posting is idempotent by ledger: `posted.yml` records a reference per page and
+platform (the Mastodon status URL, the Slack message `ts`), and the script posts
+only the pairs missing from it. A re-run after one platform fails reaches only
+the platform that failed, and a deploy that got cancelled doesn't lose its
+announcement, since the next run still finds the page unposted.
+
 ### Automation commands
 
 ```sh
-# Generate next Wednesday's event page from events.yml (default: PR mode)
+# Generate next Wednesday's event page from events.yml
 ruby script/generate_event.rb
 
 # Generate for a specific date instead of "next Wednesday," e.g. to test
 # on demand, or for a same-day cancellation you're adding right now
 ruby script/generate_event.rb --date=2026-08-19
 
-# Post an already-generated page's social_post field to Mastodon + Slack.
+# Post every event page whose announcement hasn't gone out yet
+ruby script/publish_social_post.rb
+
+# Post one page; platforms it already reached are still skipped
 # Only run this against a page that has actually deployed
 ruby script/publish_social_post.rb src/_events/2026-08-19-the-rayback.md
 
@@ -282,6 +294,10 @@ provider and just one social platform to start, and add the rest later.
 - `data/social_automation/locations.yml`: per-venue metadata: `website`,
   `wifi_notes`, and an optional `webcal:` ICS feed URL for the food-truck
   lookup.
+- `data/social_automation/posted.yml`: which pages have been announced, and to
+  which platform. Written by `publish_social_post.rb` and committed by
+  `post-to-socials.yml`. Deleting an entry makes that page post to that
+  platform again on the next run.
 
 ### Skip weeks / cancellations
 
@@ -310,9 +326,14 @@ entry with `skip: true` and a freeform `reason`:
 
 | Workflow                         | Trigger                                                           | What it does                                                                                                                                                                                                                                                                                                                                                                                   |
 | -------------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `generate-event-auto-commit.yml` | Tuesdays ~noon Mountain, or manual `workflow_dispatch`            | Runs `generate_event.rb`, commits the generated page straight to `master`, then calls `gh-pages.yml` and `post-to-socials.yml` as `needs:`-chained jobs in the same run (passing the new commit's SHA as `ref`).                                                                                                                                                                 |
+| `generate-event-auto-commit.yml` | Tuesdays ~noon Mountain, or manual `workflow_dispatch`            | Runs `generate_event.rb`, commits the generated page straight to `master`, then calls `gh-pages.yml` and `post-to-socials.yml` as `needs:`-chained jobs in the same run (giving the deploy the new commit's SHA).                                                                                                                                                                                |
 | `gh-pages.yml`                   | Push to `master` touching site-relevant paths, or `workflow_call` | Builds and deploys the site to GitHub Pages. Accepts an optional `ref` input so a reusable-call checkout builds the calling job's new commit instead of the run's original triggering SHA.                                                                                                                                                                                                     |
-| `post-to-socials.yml`            | `workflow_run` after `gh-pages.yml` deploys, or `workflow_call`   | Posts a page's `social_post` frontmatter to Mastodon + Slack. Via `workflow_run` it diffs the deployed commit for changed `src/_events/*.md` files; via `workflow_call` (from `generate-event-auto-commit.yml`) it's given the exact `event_file` + `ref` directly, skipping the diff. Either way, this is the only place a post actually goes out, and only after the site is confirmed live. |
+| `post-to-socials.yml`            | `workflow_run` after `gh-pages.yml` deploys, or `workflow_call`   | Posts every event page whose `social_post` isn't recorded in `posted.yml` yet, then commits the updated ledger. This is the only place a post actually goes out, and only after the site is confirmed live.                                                                                                                                                                                   |
+
+The workflows that commit (`generate-event-auto-commit.yml`,
+`post-to-socials.yml`) use the built-in `GITHUB_TOKEN` with `contents: write`,
+so there is no token secret to create. If a push ever fails with a 403, check
+**Settings → Actions → General → Workflow permissions**.
 
 ## Testing
 

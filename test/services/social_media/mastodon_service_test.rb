@@ -12,12 +12,15 @@ class MastodonServiceTest < Minitest::Test
     end
   end
 
-  def test_post_success_is_logged
-    stub_request(:post, STATUSES_URL).to_return(status: 200, body: {id: "1"}.to_json)
+  def test_post_success_returns_the_status_url
+    stub_request(:post, STATUSES_URL)
+      .to_return(status: 200, body: {id: "1", url: "https://mastodon.example/@codencoffee/1"}.to_json)
 
-    out = capture_log { @service.post("Hello world") }
+    result = capture_log { @result = @service.post("Hello world") }
 
-    assert_includes out, "Posted to Mastodon: Hello world"
+    assert @result.success?
+    assert_equal "https://mastodon.example/@codencoffee/1", @result.ref
+    assert_includes result, "Posted to Mastodon: Hello world"
   end
 
   def test_post_failure_is_rescued_and_logged_not_raised

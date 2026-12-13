@@ -8,11 +8,13 @@ class SlackServiceTest < Minitest::Test
 
   def test_post_success_is_logged_per_channel
     with_env("SLACK_API_TOKEN" => "test-token", "SLACK_CHANNELS" => "general") do
-      stub_request(:post, POST_MESSAGE_URL).to_return(status: 200, body: {ok: true}.to_json)
+      stub_request(:post, POST_MESSAGE_URL).to_return(status: 200, body: {ok: true, ts: "123.456"}.to_json)
 
-      out = capture_log { SlackService.new.post("Hello world") }
+      result = nil
+      out = capture_log { result = SlackService.new.post("Hello world") }
 
       assert_includes out, "Posted to Slack channel: general"
+      assert_equal({"general" => "123.456"}, result.ref)
     end
   end
 

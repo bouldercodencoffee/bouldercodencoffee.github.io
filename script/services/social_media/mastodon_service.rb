@@ -14,9 +14,9 @@ class MastodonService < SocialMediaServiceBase
   end
 
   def post(message)
-    @client.create_status(message)
+    status = @client.create_status(message)
     logger.info "Posted to Mastodon: #{message}"
-    PostResult.success(:mastodon)
+    PostResult.success(:mastodon, ref: status.url)
   rescue => e
     logger.error "Error posting to Mastodon: #{e.message}"
     PostResult.failure(:mastodon, e.message)
