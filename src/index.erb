@@ -13,7 +13,7 @@ layout: default
   </div>
 </div>
 
-<% if (upcoming_event = collections.events.resources.last) %>
+<% if (upcoming_event = featured_event(collections.events.resources, now: site.time)) %>
   <%= render "event", event: upcoming_event %>
 <% end %>
 
