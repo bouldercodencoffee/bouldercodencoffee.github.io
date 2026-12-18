@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="{{ site.locale | replace: '_', '-' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.title != "" %}{{ page.title | escape }} &ndash; {% endif %}{{ site.title | escape }}</title>
+</head>
+<body>
+  <header>
+    <p><a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a></p>
+    <nav>
+      <ul>
+        {% for link in site.data.navigation %}
+        <li><a href="{{ link.url | relative_url }}">{{ link.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </header>
+  <main>
+    {{ content }}
+  </main>
+</body>
+</html>
