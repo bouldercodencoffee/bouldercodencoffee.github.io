@@ -6,13 +6,27 @@ description: A developer co-working and networking group
 logo: /images/site-logo.jpg
 url: https://boulder.coden.coffee
 timezone: UTC
+author:
+  name: "Boulder Code&&Coffee"
+  twitter: codencoffee
+twitter:
+  username: codencoffee
 
 # Jekyll configuration
 
 permalink: /:categories/:title/
 
 plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
   - jekyll-sitemap
+
+# Pages and posts share the group logo unless they set their own image.
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /images/site-logo.jpg
 
 exclude:
   - README.md
@@ -24,5 +38,4 @@ exclude:
 owner:
   name: Boulder Code&&Coffee
   email: fred@bouldercoden.coffee
-  twitter: codencoffee
   github: bouldercodencoffee

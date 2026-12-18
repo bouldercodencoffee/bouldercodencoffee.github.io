@@ -10,7 +10,7 @@
     <a class="site-logo" href="{{ '/' | relative_url }}" rel="home">
       <img src="{{ '/images/site-logo-400.jpg' | relative_url }}" width="200" height="200" alt="{{ site.title | escape }} home">
     </a>
-    {% unless page.image.feature %}
+    {% unless page.image.path %}
     <p class="site-title"><a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a></p>
     <p class="site-description">{{ site.description | escape }}</p>
     {% endunless %}

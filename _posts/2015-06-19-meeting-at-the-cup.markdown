@@ -5,8 +5,6 @@ modified:
 categories:
 excerpt:
 tags: []
-image:
-  feature:
 date: 2015-06-19T23:32:52-06:00
 ---
 Our next meeting is going to be on Wednesday, June 24th between 9 and 12

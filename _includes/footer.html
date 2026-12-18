@@ -1,9 +1,8 @@
 <footer class="site-footer">
-  {% if site.owner.github or site.owner.twitter %}
   <p class="social-links">
     {% if site.owner.github %}<a href="https://github.com/{{ site.owner.github }}">GitHub</a>{% endif %}
-    {% if site.owner.twitter %}<a href="https://twitter.com/{{ site.owner.twitter }}">Twitter</a>{% endif %}
+    {% if site.twitter.username %}<a href="https://twitter.com/{{ site.twitter.username }}">Twitter</a>{% endif %}
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
   </p>
-  {% endif %}
   <p>&copy; {{ site.time | date: "%Y" }} {{ site.owner.name | escape }}. Built with <a href="https://jekyllrb.com">Jekyll</a>.</p>
 </footer>
