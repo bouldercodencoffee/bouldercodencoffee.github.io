@@ -8,6 +8,10 @@ group :jekyll_plugins do
   gem "jekyll-sitemap", "~> 1.4"
 end
 
+group :test do
+  gem "html-proofer", "~> 5.2"
+end
+
 # `jekyll serve` needs a web server on Ruby 3+.
 gem "webrick", "~> 1.9"
 

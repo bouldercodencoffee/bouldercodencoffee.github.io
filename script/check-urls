@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Check that a built site keeps every URL that works on the live site and
+# drops the ones that were retired with the old theme.
+#
+# Usage: script/check-urls [site_dir]   (default: _site)
+set -euo pipefail
+
+site="${1:-_site}"
+
+kept=(
+  /
+  /about/
+  /when/
+  /coc/
+  /meeting-at-the-cup/
+  /moving-to-dojo4/
+  /404.html
+  /feed.xml
+  /sitemap.xml
+)
+
+dropped=(
+  /when.html
+  /theme-setup/
+  /search/
+  /tags/
+  /search.json
+)
+
+# A path ending in "/" is served from that directory's index.html.
+file_for() {
+  case "$1" in
+    */) printf '%s%sindex.html' "$site" "$1" ;;
+    *)  printf '%s%s' "$site" "$1" ;;
+  esac
+}
+
+status=0
+
+for path in "${kept[@]}"; do
+  if [ ! -f "$(file_for "$path")" ]; then
+    echo "missing: $path should be built but is not" >&2
+    status=1
+  fi
+done
+
+for path in "${dropped[@]}"; do
+  if [ -e "$(file_for "$path")" ]; then
+    echo "unexpected: $path should not be built" >&2
+    status=1
+  fi
+done
+
+if [ "$status" -eq 0 ]; then
+  echo "URLs ok: ${#kept[@]} kept, ${#dropped[@]} dropped"
+fi
+exit "$status"
