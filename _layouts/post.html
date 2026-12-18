@@ -1,8 +1,23 @@
 ---
 layout: default
 ---
-<article>
-  <h1>{{ page.title | escape }}</h1>
-  <p><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time></p>
-  {{ content }}
+<article class="entry">
+  <div class="entry-wrapper">
+    <header class="entry-header">
+      <h1 class="entry-title">{{ page.title | escape }}</h1>
+      <p class="entry-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
+        {% for tag in page.tags %}<span class="entry-tag">{{ tag | escape }}</span>{% endfor %}
+      </p>
+    </header>
+    <div class="entry-content">
+      {{ content }}
+    </div>
+    {% if page.previous or page.next %}
+    <nav class="pagination" aria-label="More posts">
+      {% if page.previous %}<a rel="prev" href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title | escape }}</a>{% endif %}
+      {% if page.next %}<a rel="next" href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }} &rarr;</a>{% endif %}
+    </nav>
+    {% endif %}
+  </div>
 </article>

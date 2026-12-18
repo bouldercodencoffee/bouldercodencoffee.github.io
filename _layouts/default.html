@@ -4,20 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title and page.title != "" %}{{ page.title | escape }} &ndash; {% endif %}{{ site.title | escape }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 </head>
 <body>
-  <header>
-    <p><a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a></p>
-    <nav>
-      <ul>
-        {% for link in site.data.navigation %}
-        <li><a href="{{ link.url | relative_url }}">{{ link.title }}</a></li>
-        {% endfor %}
-      </ul>
-    </nav>
-  </header>
-  <main>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include header.html %}
+  {% if page.image.feature %}
+  <img class="feature-image" src="{{ page.image.feature | prepend: '/images/' | relative_url }}" alt="">
+  {% endif %}
+  <main id="main">
     {{ content }}
   </main>
+  {% include footer.html %}
 </body>
 </html>
