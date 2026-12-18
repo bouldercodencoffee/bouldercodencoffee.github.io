@@ -51,4 +51,4 @@ site through GitHub Pages, so the repository's Pages source must be set to
 ## Credits
 
 The visual design follows the [So Simple](https://github.com/mmistakes/so-simple-theme)
-theme by Michael Rose, released under the MIT license in `LICENSE`.
+theme by Michael Rose. The theme's MIT license is kept in `LICENSE`.
