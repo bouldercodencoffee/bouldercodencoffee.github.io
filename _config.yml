@@ -3,7 +3,7 @@
 title: "Boulder Code&&Coffee"
 locale: en_US
 description: A developer co-working and networking group
-logo: site-logo.jpg
+logo: /images/site-logo.jpg
 url: https://boulder.coden.coffee
 timezone: UTC
 
@@ -23,7 +23,6 @@ exclude:
 # Site owner
 owner:
   name: Boulder Code&&Coffee
-  avatar: site-logo.jpg
   email: fred@bouldercoden.coffee
   twitter: codencoffee
   github: bouldercodencoffee
