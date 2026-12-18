@@ -27,6 +27,10 @@ defaults:
       path: ""
     values:
       image: /images/site-logo.jpg
+  - scope:
+      path: google8e5bb99ed80be8fd.html
+    values:
+      sitemap: false
 
 exclude:
   - README.md
