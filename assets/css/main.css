@@ -3,7 +3,7 @@
 :root {
   --text: #222;
   --muted: #545454;
-  --rule: rgba(0, 0, 0, 0.1);
+  --border: rgba(0, 0, 0, 0.1);
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --serif: Georgia, "Times New Roman", serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -234,7 +234,7 @@ hr {
 /* Pages and posts -------------------------------------------------------- */
 
 .entry {
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--border);
 }
 
 .entry-wrapper {
@@ -245,7 +245,6 @@ hr {
 
 .entry-title {
   margin: 0.75em 0 0.25em;
-  max-width: 100%;
   font-family: var(--serif);
   font-size: 2.25rem;
   font-style: italic;

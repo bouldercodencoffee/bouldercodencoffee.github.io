@@ -4,5 +4,5 @@
     {% if site.twitter.username %}<a href="https://twitter.com/{{ site.twitter.username }}">Twitter</a>{% endif %}
     <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
   </p>
-  <p>&copy; {{ site.time | date: "%Y" }} {{ site.owner.name | escape }}. Built with <a href="https://jekyllrb.com">Jekyll</a>.</p>
+  <p>&copy; {{ site.time | date: "%Y" }} {{ site.title | escape }}. Built with <a href="https://jekyllrb.com">Jekyll</a>.</p>
 </footer>
