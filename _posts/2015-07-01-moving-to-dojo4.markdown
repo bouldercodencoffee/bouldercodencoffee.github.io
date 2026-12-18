@@ -5,8 +5,6 @@ modified:
 categories:
 excerpt:
 tags: []
-image:
-  feature:
 date: 2015-07-01T09:44:26-06:00
 draft: true
 ---

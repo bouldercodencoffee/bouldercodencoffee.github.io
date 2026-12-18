@@ -1,0 +1,333 @@
+/* Boulder Code&&Coffee. Hand-written, no build step. */
+
+:root {
+  --text: #222;
+  --muted: #545454;
+  --border: rgba(0, 0, 0, 0.1);
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Base ---------------------------------------------------------------- */
+
+body {
+  margin: 0;
+  border-top: 5px solid #000;
+  background: #fff;
+  color: var(--text);
+  font: 1rem/1.5 var(--sans);
+}
+
+::selection {
+  background: #dadada;
+  color: #343434;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+a:visited {
+  color: var(--muted);
+}
+
+a:hover {
+  color: #000;
+}
+
+:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--sans);
+  text-rendering: optimizeLegibility;
+}
+
+h1 { font-size: 2.25rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1.125rem; }
+
+p {
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+li {
+  line-height: 1.5;
+}
+
+blockquote {
+  margin-left: 0;
+  padding-left: 1.25rem;
+  border-left: 8px solid #000;
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+code, kbd, samp, pre {
+  font-family: var(--mono);
+}
+
+pre {
+  overflow-x: auto;
+  font-size: 0.875rem;
+}
+
+hr {
+  margin: 1em 0;
+  border: 0;
+  border-top: 1px solid #ccc;
+}
+
+/* Skip link ------------------------------------------------------------ */
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  border: 2px solid #000;
+  background: #fff;
+  color: #000;
+}
+
+/* Navigation ----------------------------------------------------------- */
+
+.site-nav {
+  text-align: center;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0 0 2rem;
+  padding: 0.25rem 1.25rem;
+  background: #000;
+  list-style: none;
+}
+
+.site-nav a,
+.site-nav a:visited {
+  display: block;
+  padding: 0.75rem 1.25rem;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+}
+
+.site-nav a:hover {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.site-nav a:focus-visible {
+  outline-color: #fff;
+}
+
+@media (min-width: 48em) {
+  .site-nav ul {
+    display: inline-flex;
+    margin-bottom: 2.5rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 0 0 10px 10px;
+  }
+
+  .site-nav a {
+    padding: 0.375rem 0.625rem;
+  }
+}
+
+/* Masthead -------------------------------------------------------------- */
+
+.masthead {
+  padding: 0 1.25rem;
+  text-align: center;
+}
+
+.site-logo {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+}
+
+.site-logo img {
+  display: block;
+  box-sizing: content-box;
+  width: 100px;
+  height: 100px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.site-title {
+  margin: 0.5rem 0 0;
+  font-size: 2.25rem;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.site-title a,
+.site-title a:visited {
+  color: #000;
+}
+
+.site-description {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.feature-image {
+  display: block;
+  width: 100%;
+  margin: 1.25rem 0 0;
+}
+
+@media (min-width: 48em) {
+  .site-logo img {
+    width: 150px;
+    height: 150px;
+  }
+
+  .site-description {
+    font-size: 1.25rem;
+  }
+
+  .feature-image {
+    margin-top: -75px;
+  }
+}
+
+@media (min-width: 62em) {
+  .site-logo img {
+    width: 200px;
+    height: 200px;
+  }
+
+  .feature-image {
+    margin-top: -145px;
+  }
+}
+
+/* Pages and posts -------------------------------------------------------- */
+
+.entry {
+  border-bottom: 1px solid var(--border);
+}
+
+.entry-wrapper {
+  max-width: 47.5em;
+  margin: 0 auto 3em;
+  padding: 0 1.25rem;
+}
+
+.entry-title {
+  margin: 0.75em 0 0.25em;
+  font-family: var(--serif);
+  font-size: 2.25rem;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-align: center;
+}
+
+@media (min-width: 48em) {
+  .entry-title {
+    font-size: 3.25rem;
+  }
+}
+
+@media (min-width: 62em) {
+  .entry-title {
+    font-size: 4.25rem;
+  }
+}
+
+.entry-meta {
+  margin: 0 0 2em;
+  font-size: 0.875rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.entry-tag {
+  margin-left: 1em;
+  font-weight: 600;
+}
+
+.entry-content > :first-child {
+  margin-top: 0;
+}
+
+.entry-content a {
+  border-bottom: 1px dotted #888;
+}
+
+.entry-content a:hover {
+  border-bottom-style: solid;
+}
+
+.entry-content li {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2em;
+}
+
+/* Footer ------------------------------------------------------------------ */
+
+.site-footer {
+  margin: 2em auto;
+  padding: 0 1.25rem;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 0.875rem;
+  font-style: italic;
+  text-align: center;
+}
+
+.site-footer a,
+.site-footer a:visited {
+  color: var(--muted);
+}
+
+.site-footer a:hover {
+  color: #000;
+}
+
+.site-footer p {
+  margin: 0.5em 0;
+  font-size: inherit;
+}
+
+.social-links a {
+  padding: 4px 8px;
+}

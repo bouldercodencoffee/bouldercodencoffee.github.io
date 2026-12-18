@@ -2,6 +2,9 @@ _site
 .DS_Store
 *.sublime-project
 *.sublime-workspace
-codekit-config.json
-node_modules
-.sass-cache
+.scratch/
+docs/workstreams/
+.bundle
+vendor/bundle
+.jekyll-cache
+.jekyll-metadata

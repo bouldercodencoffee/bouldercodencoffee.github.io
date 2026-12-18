@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="{{ site.locale | replace: '_', '-' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include header.html %}
+  {% if page.image.path %}
+  <img class="feature-image" src="{{ page.image.path | relative_url }}"{% if page.image.width and page.image.height %} width="{{ page.image.width }}" height="{{ page.image.height }}"{% endif %} alt="">
+  {% endif %}
+  <main id="main">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+</body>
+</html>
