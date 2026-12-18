@@ -33,6 +33,7 @@ exclude:
   - LICENSE
   - GLOSSARY.md
   - docs
+  - script
 
 # Site owner
 owner:
