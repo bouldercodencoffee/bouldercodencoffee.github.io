@@ -18,8 +18,6 @@ exclude:
   - README.md
   - LICENSE
   - GLOSSARY.md
-  - Gruntfile.js
-  - package.json
   - docs
 
 # Site owner
@@ -27,6 +25,5 @@ owner:
   name: Boulder Code&&Coffee
   avatar: site-logo.jpg
   email: fred@bouldercoden.coffee
-  disqus-shortname: fredjean
   twitter: codencoffee
   github: bouldercodencoffee
