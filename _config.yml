@@ -35,7 +35,6 @@ defaults:
 exclude:
   - README.md
   - LICENSE
-  - GLOSSARY.md
   - docs
   - script
 

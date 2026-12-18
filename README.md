@@ -2,8 +2,7 @@
 
 The source of [boulder.coden.coffee](https://boulder.coden.coffee), the website
 of Boulder Code&&Coffee, a developer co-working and networking group. It is a
-[Jekyll](https://jekyllrb.com) site published with GitHub Pages. Terms used in
-the site are defined in [GLOSSARY.md](GLOSSARY.md).
+[Jekyll](https://jekyllrb.com) site published with GitHub Pages.
 
 ## Run it locally
 
